@@ -7,8 +7,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Set versions
 ARG FLUTTER_VERSION="3.13.1"
 ARG GRADLE_VERSION="7.6"
-ARG ANDROID_SDK_VERSION="30"
-ARG BUILD_TOOLS_VERSION="30.0.3"
+ARG ANDROID_SDK_VERSION="34"
+ARG BUILD_TOOLS_VERSION="34.0.0"
 ARG CMDLINE_TOOLS_VERSION="11076708"
 
 # Environment variables
@@ -33,13 +33,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # 2. Install Gradle 7.6
 RUN mkdir -p /opt/gradle && \
-    curl -L -o gradle.zip "https://gradle.org{GRADLE_VERSION}-bin.zip" && \
+    curl -fL -o gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" && \
     unzip -q gradle.zip -d /opt/gradle && \
     rm gradle.zip
 
 # 3. Install Android SDK Command-Line Tools
 RUN mkdir -p ${ANDROID_HOME}/cmdline-tools && \
-    curl -L -o cmdline-tools.zip "https://google.com{CMDLINE_TOOLS_VERSION}_latest.zip" && \
+    curl -fL -o cmdline-tools.zip "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_VERSION}_latest.zip" && \
     unzip -q cmdline-tools.zip -d ${ANDROID_HOME}/cmdline-tools && \
     mv ${ANDROID_HOME}/cmdline-tools/cmdline-tools ${ANDROID_HOME}/cmdline-tools/latest && \
     rm cmdline-tools.zip
@@ -53,7 +53,7 @@ RUN yes | sdkmanager --licenses > /dev/null && \
     "build-tools;${BUILD_TOOLS_VERSION}"
 
 # 5. Install Flutter 3.13.1
-RUN git clone --depth 1 --branch ${FLUTTER_VERSION} https://github.com ${FLUTTER_HOME} && \
+RUN git clone --depth 1 --branch ${FLUTTER_VERSION} https://github.com/flutter/flutter.git ${FLUTTER_HOME} && \
     git config --system --add safe.directory ${FLUTTER_HOME}
 
 # 6. Pre-download Flutter artifacts and verify setup
